@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0a0a09;
+  --color-charcoal: #151512;
+  --color-ivory: #f1ebdd;
+  --color-stone: #a59e90;
+  --color-brass: #a88651;
+  --color-wine: #3c171b;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background: var(--color-obsidian);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-obsidian);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Editorial display type — Fraunces variable axes */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72, "SOFT" 40, "WONK" 0;
+  font-weight: 380;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+.measure {
+  max-width: 34rem;
+}
+
+.rule {
+  height: 1px;
+  background: color-mix(in srgb, var(--color-brass) 35%, transparent);
+}
+
+/* Reveal primitives — animated by GSAP when motion is allowed.
+   Content is visible by default; the .motion-ok class is added by the
+   motion provider only when JS runs and reduced motion is off. */
+.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-reveal-line] {
+  overflow: hidden;
+  display: block;
+}
+[data-reveal-line] > .line-inner {
+  display: inline-block;
+}
+.motion-ok [data-reveal-line] > .line-inner {
+  transform: translateY(110%);
+}
+
+/* Custom scrollbar, restrained */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a26;
+  border-radius: 5px;
+}
